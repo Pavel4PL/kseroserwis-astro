@@ -1,0 +1,13 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BlogAdmin from "@/components/BlogAdmin.tsx";
+---
+
+<BaseLayout
+  title="Panel Admina | Blog - Kseroserwis Chyła"
+  description="Panel administracyjny bloga Kseroserwis Chyła."
+  canonical="https://chyla.com.pl/admin/blog"
+  noindex={true}
+>
+  <BlogAdmin client:load />
+</BaseLayout>
