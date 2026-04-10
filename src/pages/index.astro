@@ -1,17 +1,14 @@
 ---
-import '../styles/global.css';
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<html lang="pl">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Kseroserwis Chyla - Autoryzowany Partner Konica Minolta | Słupsk"
+  description="Szukasz kserokopiarki dla firmy w Słupsku? Dzierżawa od 140 zł/mies z serwisem 24h. Autoryzowany Partner Konica Minolta."
+  canonical="https://chyla.com.pl/"
+>
+  <section class="pt-24 pb-16 text-center">
+    <h1 class="text-4xl font-bold text-accent">Kseroserwis Chyla</h1>
+    <p class="mt-4 text-secondary">Strona w budowie — migracja na Astro</p>
+  </section>
+</BaseLayout>

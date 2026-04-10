@@ -1,0 +1,129 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  ogImage?: string;
+  schema?: Record<string, unknown>;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage = "https://storage.googleapis.com/gpt-engineer-file-uploads/AtZ2sfw6SRPA8MZebMvMKj2slb23/social-images/social-1767441236612-bizhub-C250i-location-picture_EM2_3732.webp",
+  schema,
+  noindex = false,
+} = Astro.props;
+
+const safeSchema = schema
+  ? JSON.stringify(schema).replace(/</g, "\\u003c")
+  : null;
+---
+
+<!doctype html>
+<html lang="pl">
+<head>
+  <!-- DNS Prefetch -->
+  <link rel="dns-prefetch" href="//www.googletagmanager.com" />
+  <link rel="dns-prefetch" href="//storage.googleapis.com" />
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary Meta -->
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {noindex ? (
+    <meta name="robots" content="noindex, nofollow" />
+  ) : (
+    <meta name="robots" content="index, follow" />
+  )}
+  <link rel="canonical" href={canonical} />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta property="og:site_name" content="Kseroserwis Chyla" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <meta name="author" content="Kseroserwis Chyła" />
+  <meta name="theme-color" content="#0EA5E9" />
+  <meta name="google-site-verification" content="mANZ0z6P_IFXqUfQ791nH5qc-uHKRP0svQQgO7PqT30" />
+
+  <!-- Structured Data -->
+  {safeSchema && (
+    <script type="application/ld+json" set:html={safeSchema} />
+  )}
+
+  <!-- Page-specific head content -->
+  <slot name="head" />
+
+  <!-- Google Tag Manager -->
+  <script is:inline>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-KPP74VZH');
+  </script>
+</head>
+<body class="min-h-screen bg-background text-foreground font-sans antialiased">
+  <!-- GTM noscript -->
+  <noscript>
+    <iframe
+      src="https://www.googletagmanager.com/ns.html?id=GTM-KPP74VZH"
+      height="0"
+      width="0"
+      style="display:none;visibility:hidden"
+    ></iframe>
+  </noscript>
+
+  <!-- Skip to content (accessibility) -->
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-accent focus:text-white focus:px-4 focus:py-2 focus:rounded-lg"
+  >
+    Przejdź do treści
+  </a>
+
+  <!-- Navigation will be added in Task 6 as a component -->
+  <!-- For now, just render the slot -->
+
+  <main id="main-content">
+    <slot />
+  </main>
+
+  <!-- Footer will be added in Task 6 -->
+  <!-- WhatsAppButton will be added in Task 6 -->
+  <!-- CookieBanner React island will be added in Task 9 -->
+</body>
+</html>
