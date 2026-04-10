@@ -1,0 +1,52 @@
+---
+interface Props {
+  cityName?: string;
+  citySlug?: string;
+}
+const { cityName, citySlug } = Astro.props;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: cityName ? `Kseroserwis Chyła - ${cityName}` : "Kseroserwis Chyła",
+  image: "https://chyla.com.pl/og-image.webp",
+  description: "Profesjonalne rozwiązania druku dla firm. Sprzedaż, dzierżawa i serwis urządzeń biurowych Konica Minolta w regionie pomorskim.",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "ul. Tadeusza Sygietyńskiego 7",
+    addressLocality: "Słupsk",
+    postalCode: "76-200",
+    addressCountry: "PL",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: "54.4639",
+    longitude: "17.0285",
+  },
+  telephone: "+48733972525",
+  email: "biuro@chyla.com.pl",
+  url: citySlug ? `https://chyla.com.pl/miasto/${citySlug}` : "https://chyla.com.pl",
+  priceRange: "$$",
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "08:00",
+    closes: "17:00",
+  },
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "4.8",
+    bestRating: "5",
+    worstRating: "1",
+    ratingCount: "6",
+  },
+  sameAs: [
+    "https://www.facebook.com/kseroserwischyla",
+    "https://www.linkedin.com/company/kseroserwis-chyla",
+  ],
+};
+
+const safeJson = JSON.stringify(schema).replace(/</g, "\\u003c");
+---
+
+<script type="application/ld+json" set:html={safeJson} />

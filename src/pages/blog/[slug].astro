@@ -1,0 +1,120 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema.astro";
+import { supabase } from "@/lib/supabase";
+import { marked } from "marked";
+
+export async function getStaticPaths() {
+  const { data: posts } = await supabase
+    .from("blog_posts")
+    .select("*")
+    .eq("is_published", true);
+
+  return (posts ?? []).map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const htmlContent = marked(post.content || "");
+
+// Get related posts
+const { data: relatedPosts } = await supabase
+  .from("blog_posts")
+  .select("title, slug, excerpt, cover_image, published_at")
+  .eq("is_published", true)
+  .eq("category", post.category || "")
+  .neq("slug", post.slug)
+  .limit(3);
+
+const blogSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.title,
+  description: post.excerpt || post.meta_description || "",
+  datePublished: post.published_at,
+  dateModified: post.updated_at,
+  image: post.cover_image || undefined,
+  author: { "@type": "Organization", name: "Kseroserwis Chyła" },
+  publisher: {
+    "@type": "Organization",
+    name: "Kseroserwis Chyła",
+    logo: { "@type": "ImageObject", url: "https://chyla.com.pl/og-image.webp" },
+  },
+};
+---
+
+<BaseLayout
+  title={post.meta_title || `${post.title} | Blog Kseroserwis`}
+  description={post.meta_description || post.excerpt || ""}
+  canonical={`https://chyla.com.pl/blog/${post.slug}`}
+  ogImage={post.cover_image || undefined}
+  schema={blogSchema}
+>
+  <BreadcrumbSchema items={[
+    { name: "Strona główna", url: "https://chyla.com.pl" },
+    { name: "Blog", url: "https://chyla.com.pl/blog" },
+    { name: post.title, url: `https://chyla.com.pl/blog/${post.slug}` },
+  ]} />
+
+  <!-- Reading progress bar -->
+  <div id="reading-progress" class="fixed top-0 left-0 h-1 bg-accent z-[100] transition-all duration-150" style="width: 0%"></div>
+
+  <article class="pt-24 pb-16">
+    <div class="container mx-auto px-4 max-w-3xl">
+      <!-- Breadcrumb -->
+      <nav class="mb-6 text-sm text-secondary">
+        <a href="/" class="hover:text-accent">Strona główna</a>
+        <span class="mx-2">/</span>
+        <a href="/blog" class="hover:text-accent">Blog</a>
+        <span class="mx-2">/</span>
+        <span class="text-foreground">{post.title}</span>
+      </nav>
+
+      <!-- Article header -->
+      {post.category && <span class="text-sm text-accent font-medium">{post.category}</span>}
+      <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mt-2 mb-4">{post.title}</h1>
+      {post.published_at && (
+        <time class="text-secondary text-sm">
+          {new Date(post.published_at).toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" })}
+        </time>
+      )}
+
+      {post.cover_image && (
+        <img src={post.cover_image} alt={post.title} class="w-full rounded-2xl mt-8 mb-8" loading="eager" />
+      )}
+
+      <!-- Article content -->
+      <div class="prose prose-lg max-w-none" set:html={htmlContent} />
+    </div>
+
+    <!-- Related posts -->
+    {relatedPosts && relatedPosts.length > 0 && (
+      <section class="container mx-auto px-4 max-w-3xl mt-16 pt-8 border-t border-border">
+        <h2 class="text-2xl font-bold mb-6">Powiązane artykuły</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {relatedPosts.map((rp: any) => (
+            <a href={`/blog/${rp.slug}`} class="group bg-card rounded-xl overflow-hidden shadow-card hover:shadow-card-hover transition-all">
+              {rp.cover_image && <img src={rp.cover_image} alt={rp.title} class="w-full aspect-video object-cover" loading="lazy" />}
+              <div class="p-4">
+                <h3 class="font-semibold text-sm group-hover:text-accent transition-colors">{rp.title}</h3>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const article = document.querySelector('article');
+      if (!article) return;
+      const rect = article.getBoundingClientRect();
+      const progress = Math.min(100, Math.max(0, (-rect.top / (rect.height - window.innerHeight)) * 100));
+      const bar = document.getElementById('reading-progress');
+      if (bar) bar.style.width = progress + '%';
+    });
+  </script>
+</BaseLayout>

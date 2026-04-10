@@ -1,0 +1,98 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema.astro";
+import { supabase } from "@/lib/supabase";
+
+const { data: posts } = await supabase
+  .from("blog_posts")
+  .select("title, slug, excerpt, cover_image, category, published_at")
+  .eq("is_published", true)
+  .order("published_at", { ascending: false });
+
+const categories = [...new Set(posts?.map((p: any) => p.category).filter(Boolean))] as string[];
+---
+
+<BaseLayout
+  title="Blog | Kseroserwis Chyła"
+  description="Porady, aktualności i przewodniki dotyczące kserokopiarek, drukarek i rozwiązań druku dla firm."
+  canonical="https://chyla.com.pl/blog"
+>
+  <BreadcrumbSchema items={[
+    { name: "Strona główna", url: "https://chyla.com.pl" },
+    { name: "Blog", url: "https://chyla.com.pl/blog" },
+  ]} />
+
+  <section class="pt-24 pb-16">
+    <div class="container mx-auto px-4">
+      <!-- Breadcrumb nav -->
+      <nav class="mb-8 text-sm text-secondary">
+        <a href="/" class="hover:text-accent">Strona główna</a>
+        <span class="mx-2">/</span>
+        <span>Blog</span>
+      </nav>
+
+      <h1 class="text-3xl md:text-4xl font-bold mb-8">Blog</h1>
+
+      <!-- Category filter pills (vanilla JS) -->
+      <div class="flex flex-wrap gap-2 mb-8" id="category-filter">
+        <button class="px-4 py-2 rounded-full bg-accent text-white text-sm" data-category="all">Wszystkie</button>
+        {categories.map((cat) => (
+          <button class="px-4 py-2 rounded-full bg-muted text-foreground text-sm hover:bg-accent hover:text-white transition-colors" data-category={cat}>{cat}</button>
+        ))}
+      </div>
+
+      <!-- Blog post cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="posts-grid">
+        {posts?.map((post: any) => (
+          <a href={`/blog/${post.slug}`} class="group block bg-card rounded-2xl shadow-card overflow-hidden hover:shadow-card-hover transition-all" data-post-category={post.category || ""}>
+            {post.cover_image && (
+              <div class="aspect-video overflow-hidden">
+                <img src={post.cover_image} alt={post.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+              </div>
+            )}
+            <div class="p-5">
+              {post.category && <span class="text-xs text-accent font-medium">{post.category}</span>}
+              <h2 class="text-lg font-semibold mt-1 mb-2 group-hover:text-accent transition-colors">{post.title}</h2>
+              <p class="text-sm text-secondary line-clamp-2">{post.excerpt}</p>
+              {post.published_at && (
+                <time class="text-xs text-secondary/70 mt-3 block">
+                  {new Date(post.published_at).toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" })}
+                </time>
+              )}
+            </div>
+          </a>
+        ))}
+      </div>
+
+      {(!posts || posts.length === 0) && (
+        <p class="text-center text-secondary py-12">Brak artykułów.</p>
+      )}
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll('#category-filter button');
+    const posts = document.querySelectorAll('#posts-grid [data-post-category]');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-category');
+        buttons.forEach((b) => {
+          b.classList.remove('bg-accent', 'text-white');
+          b.classList.add('bg-muted', 'text-foreground');
+        });
+        btn.classList.add('bg-accent', 'text-white');
+        btn.classList.remove('bg-muted', 'text-foreground');
+
+        posts.forEach((post) => {
+          const postCat = post.getAttribute('data-post-category');
+          if (cat === 'all' || postCat === cat) {
+            (post as HTMLElement).style.display = '';
+          } else {
+            (post as HTMLElement).style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</BaseLayout>
