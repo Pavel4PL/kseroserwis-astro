@@ -1,0 +1,68 @@
+---
+const cityLinks = [
+  { name: "Słupsk i okolice", slug: "slupsk" },
+  { name: "Bytów", slug: "bytow" },
+  { name: "Lębork", slug: "lebork" },
+  { name: "Koszalin", slug: "koszalin" },
+  { name: "Miastko", slug: "miastko" },
+  { name: "Sławno", slug: "slawno" },
+];
+---
+
+<section data-animate class="py-16 sm:py-20 lg:py-24 bg-surface scroll-mt-20 sm:scroll-mt-28 lg:scroll-mt-32" id="coverage">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-16 items-center">
+      <!-- Content -->
+      <div class="space-y-6 sm:space-y-8">
+        <div class="space-y-3 sm:space-y-4">
+          <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
+            Obsługujemy całe Pomorze
+          </h2>
+          <p class="text-base sm:text-lg text-secondary">
+            Siedziba w Słupsku, obsługujemy firmy w całym regionie:
+          </p>
+        </div>
+
+        <ul class="space-y-3 sm:space-y-4">
+          {cityLinks.map((city) => (
+            <li class="flex items-center gap-2 sm:gap-3">
+              <div class="w-7 sm:w-8 h-7 sm:h-8 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
+                <svg class="h-3.5 sm:h-4 w-3.5 sm:w-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <a
+                href={`/miasto/${city.slug}`}
+                class="text-sm sm:text-base text-secondary hover:text-accent transition-colors underline decoration-transparent hover:decoration-accent decoration-1 underline-offset-2"
+              >
+                {city.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div class="pt-2 sm:pt-4">
+          <p class="text-sm sm:text-base text-secondary leading-relaxed">
+            Dojazd serwisu w cenie umowy. Czas reakcji od 24h.
+          </p>
+        </div>
+      </div>
+
+      <!-- Map placeholder (SVG map of Pomerania region) -->
+      <div class="relative h-[280px] sm:h-[350px] lg:h-[500px] bg-accent/5 rounded-xl sm:rounded-2xl flex items-center justify-center overflow-hidden">
+        <div class="text-center p-8">
+          <svg class="w-24 h-24 text-accent/30 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+          </svg>
+          <p class="text-secondary font-medium text-lg mb-2">Województwo Pomorskie</p>
+          <p class="text-secondary/70 text-sm">Obsługujemy wszystkie powiaty</p>
+          <div class="mt-4 flex flex-wrap gap-2 justify-center">
+            {cityLinks.map((city) => (
+              <span class="text-xs bg-accent/10 text-accent rounded-full px-3 py-1">{city.name}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

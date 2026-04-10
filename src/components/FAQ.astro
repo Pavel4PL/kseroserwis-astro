@@ -1,0 +1,155 @@
+---
+const faqData = [
+  {
+    category: "Dzierżawa i finansowanie",
+    icon: "credit-card",
+    questions: [
+      {
+        question: "Czym różni się dzierżawa od leasingu urządzeń biurowych?",
+        answer: "Dzierżawa to elastyczna forma finansowania, gdzie płacisz stałą miesięczną opłatę obejmującą urządzenie, serwis i materiały eksploatacyjne. W przeciwieństwie do leasingu, nie musisz wykupywać urządzenia po zakończeniu umowy - możesz je zwrócić lub wymienić na nowszy model. To idealne rozwiązanie dla firm, które chcą uniknąć dużej inwestycji początkowej.",
+      },
+      {
+        question: "Co zawiera miesięczna opłata za dzierżawę?",
+        answer: "Miesięczna opłata obejmuje: urządzenie Konica Minolta, tonery bez limitu, pełen serwis i naprawy, części eksploatacyjne, zdalny monitoring zużycia oraz dojazd technika na terenie województwa pomorskiego. Jedyne dodatkowe koszty to papier i prąd.",
+      },
+    ],
+  },
+  {
+    category: "Serwis i wsparcie",
+    icon: "wrench",
+    questions: [
+      {
+        question: "Jak szybko przyjeżdża serwis w razie awarii?",
+        answer: "Czas reakcji serwisu wynosi od 24 do 48 godzin roboczych. W przypadku klientów z umową dzierżawy dojazd technika jest bezpłatny na terenie całego województwa pomorskiego, w tym Słupska, Koszalina, Lęborka, Bytowa i okolic.",
+      },
+      {
+        question: "Czy serwisujecie urządzenia innych marek niż Konica Minolta?",
+        answer: "Specjalizujemy się w urządzeniach Konica Minolta jako Autoryzowany Partner. Dla urządzeń innych producentów oferujemy podstawową diagnostykę i możemy polecić odpowiedniego serwisanta.",
+      },
+    ],
+  },
+  {
+    category: "Oferta i urządzenia",
+    icon: "printer",
+    questions: [
+      {
+        question: "Czy oferujecie urządzenia poleasingowe?",
+        answer: "Tak, w naszej ofercie znajdziesz zarówno fabrycznie nowe urządzenia Konica Minolta, jak i starannie wyselekcjonowane modele poleasingowe. Urządzenia poleasingowe są w pełni sprawne, objęte gwarancją i stanowią ekonomiczną alternatywę dla małych firm.",
+      },
+      {
+        question: "Jakie urządzenie będzie najlepsze dla mojej firmy?",
+        answer: "Dobór urządzenia zależy od miesięcznego wolumenu wydruków, potrzeby druku kolorowego oraz dodatkowych funkcji (skanowanie, faks). Skontaktuj się z nami - bezpłatnie przeanalizujemy Twoje potrzeby i zaproponujemy optymalne rozwiązanie.",
+      },
+    ],
+  },
+  {
+    category: "Obsługa i zasięg",
+    icon: "map-pin",
+    questions: [
+      {
+        question: "Jaki obszar obsługujecie?",
+        answer: "Siedziba firmy znajduje się w Słupsku, ale obsługujemy klientów w całym województwie pomorskim. Regularnie dojeżdżamy do: Koszalina, Lęborka, Bytowa, Miastka, Człuchowa i okolicznych miejscowości. Dojazd serwisu jest wliczony w cenę umowy dzierżawy.",
+      },
+      {
+        question: "Jak długo działa firma Kseroserwis Chyła?",
+        answer: "Działamy od 2008 roku. Przez ponad 15 lat zdobyliśmy status Autoryzowanego Partnera Konica Minolta i obsłużyliśmy ponad 150 firm w regionie - od małych biur po duże przedsiębiorstwa i instytucje publiczne.",
+      },
+    ],
+  },
+];
+
+const allQuestions = faqData.flatMap((cat) => cat.questions);
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: allQuestions.map((q) => ({
+    "@type": "Question",
+    name: q.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: q.answer,
+    },
+  })),
+};
+
+const safeSchema = JSON.stringify(faqSchema).replace(/</g, "\\u003c");
+---
+
+<script type="application/ld+json" set:html={safeSchema} />
+
+<section id="faq" data-animate class="py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-muted/30 to-background scroll-mt-20 sm:scroll-mt-28 lg:scroll-mt-32">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="text-center mb-12 md:mb-16">
+      <span class="inline-block px-4 py-1.5 bg-accent/10 text-accent rounded-full text-sm font-medium mb-4">
+        FAQ
+      </span>
+      <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+        Najczęściej zadawane pytania
+      </h2>
+      <p class="text-secondary text-lg max-w-2xl mx-auto">
+        Odpowiedzi na najważniejsze pytania dotyczące naszych usług
+      </p>
+    </div>
+
+    <!-- FAQ Categories -->
+    <div class="max-w-3xl mx-auto space-y-8">
+      {faqData.map((category) => (
+        <div>
+          <!-- Category Header -->
+          <div class="flex items-center gap-3 mb-4">
+            <div class="p-2 bg-accent/10 rounded-lg">
+              {category.icon === 'credit-card' && (
+                <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                </svg>
+              )}
+              {category.icon === 'wrench' && (
+                <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              )}
+              {category.icon === 'printer' && (
+                <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                </svg>
+              )}
+              {category.icon === 'map-pin' && (
+                <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              )}
+            </div>
+            <h3 class="text-lg font-semibold text-foreground">
+              {category.category}
+            </h3>
+          </div>
+
+          <!-- Questions as native details/summary -->
+          <div class="space-y-3">
+            {category.questions.map((item) => (
+              <details class="bg-card border border-border rounded-xl px-5 shadow-sm hover:shadow-md transition-shadow group">
+                <summary class="flex items-center justify-between cursor-pointer py-4 text-foreground font-medium list-none">
+                  <span class="text-sm sm:text-base pr-4">{item.question}</span>
+                  <svg
+                    class="w-5 h-5 text-accent flex-shrink-0 transition-transform duration-300 group-open:rotate-180"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </summary>
+                <div class="text-secondary text-sm sm:text-base leading-relaxed pb-4">
+                  {item.answer}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

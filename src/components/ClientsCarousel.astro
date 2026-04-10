@@ -1,0 +1,63 @@
+---
+import omnikasierLogo from "@/assets/clients/omnikaiser.webp";
+import konmetLogo from "@/assets/clients/konmet.webp";
+import metpolLogo from "@/assets/clients/metpol.webp";
+import paulafishLogo from "@/assets/clients/paulafish.webp";
+import salusLogo from "@/assets/clients/salus.webp";
+import serioplastLogo from "@/assets/clients/serioplast.webp";
+import uniwersytetPomorskiLogo from "@/assets/clients/uniwersytet-pomorski.webp";
+import wiraxLogo from "@/assets/clients/wirax.webp";
+
+const clients = [
+  { name: "OMNIKAISER", logo: omnikasierLogo.src },
+  { name: "KONMET", logo: konmetLogo.src },
+  { name: "METPOL", logo: metpolLogo.src },
+  { name: "Paula Fish", logo: paulafishLogo.src },
+  { name: "SALUS", logo: salusLogo.src },
+  { name: "SERIOPLAST", logo: serioplastLogo.src },
+  { name: "Uniwersytet Pomorski", logo: uniwersytetPomorskiLogo.src },
+  { name: "WIRAX", logo: wiraxLogo.src },
+];
+
+// Triple the array for seamless infinite scroll
+const duplicatedClients = [...clients, ...clients, ...clients];
+---
+
+<section class="py-16 md:py-24 bg-muted overflow-hidden">
+  <div class="container mx-auto px-4 mb-12">
+    <div class="text-center max-w-3xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">
+        Zaufali nam
+      </h2>
+      <p class="text-lg text-muted-foreground">
+        Obsługujemy firmy i instytucje z całego Pomorza
+      </p>
+    </div>
+  </div>
+
+  <div class="relative">
+    <!-- Gradient overlays for smooth fade effect -->
+    <div class="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-muted to-transparent z-10 pointer-events-none"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-muted to-transparent z-10 pointer-events-none"></div>
+
+    <!-- Scrolling container -->
+    <div class="flex animate-scroll will-change-transform">
+      {duplicatedClients.map((client, index) => (
+        <div
+          class="flex-shrink-0 w-[160px] md:w-[200px] px-4 md:px-6"
+        >
+          <div class="flex items-center justify-center h-16 md:h-24">
+            <img
+              src={client.logo}
+              alt={`Logo ${client.name}`}
+              class="max-h-full max-w-full object-contain grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300"
+              loading="lazy"
+              width="200"
+              height="96"
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

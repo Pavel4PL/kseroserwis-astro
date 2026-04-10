@@ -1,0 +1,157 @@
+---
+import heroImage from "@/assets/hero-image.webp";
+import premiumPartner from "@/assets/premium-partner.webp";
+---
+
+<section class="relative pt-20 pb-12 sm:pt-32 sm:pb-24 overflow-hidden">
+  <div class="absolute inset-0 gradient-hero -z-10"></div>
+
+  <!-- Decorative elements -->
+  <div class="hidden sm:block absolute top-40 left-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+  <div class="hidden sm:block absolute bottom-20 right-10 w-96 h-96 bg-accent/3 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-6 sm:gap-10 lg:gap-16 items-center">
+      <!-- Content -->
+      <div class="space-y-5 sm:space-y-8">
+        <!-- Partner Badge - hidden on mobile -->
+        <div class="hidden sm:inline-block">
+          <img
+            src={premiumPartner.src}
+            alt="Konica Minolta Premium Partner"
+            class="h-16 lg:h-20 w-auto rounded-lg shadow-md"
+            loading="eager"
+            width="200"
+            height="80"
+          />
+        </div>
+
+        <div class="space-y-3 sm:space-y-6">
+          <h1 class="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-semibold text-foreground text-balance leading-tight">
+            Kserokopiarki Konica Minolta w Słupsku i na Pomorzu
+          </h1>
+          <p class="text-sm xs:text-base sm:text-lg text-secondary max-w-2xl leading-relaxed">
+            Sprzedaż, dzierżawa i profesjonalny serwis urządzeń biurowych.
+            Dzierżawa już od <span class="font-semibold text-foreground">140 zł netto/mies.</span> z pełnym serwisem w cenie.
+          </p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-3 gap-3 sm:flex sm:flex-wrap sm:gap-6 py-2">
+          <div class="flex flex-col sm:flex-row items-center sm:items-center gap-1 sm:gap-2 text-center sm:text-left">
+            <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
+              <svg class="h-5 w-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-lg sm:text-xl font-bold text-foreground">15+</div>
+              <div class="text-xs text-secondary leading-tight">lat doświadczenia</div>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center sm:items-center gap-1 sm:gap-2 text-center sm:text-left">
+            <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
+              <svg class="h-5 w-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-lg sm:text-xl font-bold text-foreground">150+</div>
+              <div class="text-xs text-secondary leading-tight">zadowolonych firm</div>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center sm:items-center gap-1 sm:gap-2 text-center sm:text-left">
+            <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
+              <svg class="h-5 w-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-lg sm:text-xl font-bold text-foreground">24h</div>
+              <div class="text-xs text-secondary leading-tight">czas reakcji</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+          <button
+            onclick="document.getElementById('contact')?.scrollIntoView({behavior:'smooth',block:'start'})"
+            class="cta-glow bg-accent hover:bg-accent/90 text-white font-semibold text-sm sm:text-base h-12 sm:h-14 px-6 sm:px-10 w-full sm:w-auto min-h-[48px] sm:min-h-[56px] shadow-lg shadow-accent/25 hover:shadow-xl hover:shadow-accent/30 transition-all duration-300 touch-manipulation rounded-lg cursor-pointer"
+          >
+            Zamów bezpłatną wycenę
+          </button>
+          <button
+            onclick="document.getElementById('products')?.scrollIntoView({behavior:'smooth',block:'start'})"
+            class="border-2 border-border hover:bg-accent hover:text-white hover:border-accent font-medium text-sm sm:text-base h-12 sm:h-14 px-6 sm:px-8 w-full sm:w-auto min-h-[48px] sm:min-h-[56px] transition-all duration-300 touch-manipulation rounded-lg cursor-pointer bg-transparent text-foreground"
+          >
+            Zobacz urządzenia
+          </button>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="pt-3 sm:pt-6 flex flex-col xs:flex-row flex-wrap gap-2 xs:gap-4 sm:gap-6">
+          <div class="flex items-center gap-2 text-secondary">
+            <svg class="h-4 w-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span class="text-xs sm:text-sm">Serwis 24/48h</span>
+          </div>
+          <div class="flex items-center gap-2 text-secondary">
+            <svg class="h-4 w-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span class="text-xs sm:text-sm">Oryginalne części</span>
+          </div>
+          <div class="flex items-center gap-2 text-secondary">
+            <svg class="h-4 w-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span class="text-xs sm:text-sm">Bezpłatna dostawa</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual -->
+      <div class="relative h-48 xs:h-64 sm:h-80 lg:h-[600px] flex items-center justify-center order-first lg:order-last">
+        <div class="w-full h-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl shadow-accent/10 ring-1 ring-black/5">
+          <img
+            src={heroImage.src}
+            alt="Urządzenie wielofunkcyjne Konica Minolta bizhub w nowoczesnym biurze"
+            class="w-full h-full object-cover"
+            fetchpriority="high"
+            decoding="async"
+            width="800"
+            height="600"
+          />
+        </div>
+
+        <!-- Partner Badge on image - mobile only -->
+        <div class="absolute top-3 left-3 sm:hidden">
+          <img
+            src={premiumPartner.src}
+            alt="Konica Minolta Premium Partner"
+            class="h-10 xs:h-12 w-auto rounded-lg shadow-lg"
+            loading="eager"
+            width="120"
+            height="48"
+          />
+        </div>
+
+        <!-- Decorative badge on image - desktop only -->
+        <div class="absolute -bottom-4 -left-4 sm:bottom-8 sm:left-8 bg-white rounded-xl shadow-xl p-4 hidden sm:block">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
+              <svg class="h-6 w-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-foreground">Gwarancja jakości</div>
+              <div class="text-xs text-secondary">100% oryginalne części</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

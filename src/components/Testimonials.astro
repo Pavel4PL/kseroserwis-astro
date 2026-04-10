@@ -1,0 +1,167 @@
+---
+const testimonials = [
+  {
+    id: 1,
+    quote: "Dzięki współpracy z firmą Chyła obniżyliśmy koszty druku o 30%. Profesjonalna obsługa i niezawodny sprzęt Konica Minolta to gwarancja spokoju.",
+    author: "Anna Kowalska",
+    position: "Dyrektor Administracyjny",
+    company: "Pomorskie Centrum Zdrowia",
+    initial: "P",
+  },
+  {
+    id: 2,
+    quote: "Wynajem urządzeń z serwisem to najlepsza decyzja dla naszej firmy. Żadnych niespodzianek, stałe koszty i zawsze sprawny sprzęt. Polecam!",
+    author: "Marek Wiśniewski",
+    position: "Właściciel",
+    company: "Biuro Rachunkowe FINANSE+",
+    initial: "B",
+  },
+  {
+    id: 3,
+    quote: "Szybka reakcja serwisu i fachowe doradztwo przy wyborze urządzenia. Nasz bizhub C360i pracuje bez zarzutu od ponad roku. Bardzo dobra jakość druku.",
+    author: "Piotr Nowak",
+    position: "Kierownik Biura",
+    company: "Kancelaria Prawna IURIS",
+    initial: "K",
+  },
+];
+---
+
+<section data-animate class="py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-background to-surface">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="text-center mb-12 sm:mb-16">
+      <p class="text-accent font-medium tracking-wider uppercase text-sm mb-4">
+        REFERENCJE
+      </p>
+      <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+        Zaufali nam profesjonaliści
+      </h2>
+      <p class="text-secondary text-lg max-w-2xl mx-auto">
+        Zaufali nam przedsiębiorcy z całego Pomorza. Poznaj ich opinie.
+      </p>
+    </div>
+
+    <!-- CSS-only carousel using radio buttons -->
+    <div class="max-w-2xl mx-auto">
+      <div class="relative">
+        <!-- Radio buttons (hidden) -->
+        <input type="radio" name="testimonial" id="t1" class="sr-only" checked />
+        <input type="radio" name="testimonial" id="t2" class="sr-only" />
+        <input type="radio" name="testimonial" id="t3" class="sr-only" />
+
+        <!-- Testimonial cards -->
+        <div class="testimonials-container overflow-hidden min-h-[280px] sm:min-h-[260px] relative">
+          {testimonials.map((t, i) => (
+            <div
+              id={`slide-t${t.id}`}
+              class="testimonial-slide absolute inset-0 opacity-0 transition-opacity duration-500"
+              style={`--slide-index: ${i}`}
+            >
+              <div class="bg-card rounded-2xl shadow-xl p-6 sm:p-8 md:p-10 h-full">
+                <!-- Quote Icon -->
+                <div class="mb-4 sm:mb-6">
+                  <svg class="w-10 sm:w-12 h-10 sm:h-12 text-accent opacity-20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                  </svg>
+                </div>
+
+                <!-- Quote Text -->
+                <blockquote class="text-foreground text-base sm:text-lg leading-relaxed mb-6 sm:mb-8">
+                  {t.quote}
+                </blockquote>
+
+                <!-- Author Info -->
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="font-bold text-foreground text-base sm:text-lg">
+                      {t.author}
+                    </p>
+                    <p class="text-secondary text-sm">
+                      {t.position}
+                    </p>
+                    <p class="text-accent font-medium text-sm mt-1">
+                      {t.company}
+                    </p>
+                  </div>
+
+                  <!-- Company Badge - desktop only -->
+                  <div class="hidden md:flex w-14 sm:w-16 h-14 sm:h-16 bg-gradient-to-br from-primary to-accent rounded-full items-center justify-center text-white font-bold text-xl flex-shrink-0">
+                    {t.initial}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Navigation Dots -->
+        <div class="flex gap-2 justify-center mt-6">
+          <label for="t1" class="testimonial-dot cursor-pointer h-2 rounded-full transition-all duration-300 bg-border hover:bg-secondary" style="width: 0.5rem;" aria-label="Referencja 1"></label>
+          <label for="t2" class="testimonial-dot cursor-pointer h-2 rounded-full transition-all duration-300 bg-border hover:bg-secondary" style="width: 0.5rem;" aria-label="Referencja 2"></label>
+          <label for="t3" class="testimonial-dot cursor-pointer h-2 rounded-full transition-all duration-300 bg-border hover:bg-secondary" style="width: 0.5rem;" aria-label="Referencja 3"></label>
+        </div>
+      </div>
+
+      <p class="text-center text-secondary/50 text-sm mt-6 sm:mt-8">
+        Kliknij kropkę lub zaczekaj na automatyczną zmianę
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Show slide based on checked radio */
+  #t1:checked ~ .testimonials-container #slide-t1,
+  #t2:checked ~ .testimonials-container #slide-t2,
+  #t3:checked ~ .testimonials-container #slide-t3 {
+    opacity: 1;
+    position: relative;
+  }
+
+  /* Dot active states */
+  #t1:checked ~ div > label[for="t1"],
+  #t2:checked ~ div > label[for="t2"],
+  #t3:checked ~ div > label[for="t3"] {
+    background-color: hsl(var(--accent));
+    width: 2rem;
+  }
+</style>
+
+<script>
+  // Auto-rotate testimonials
+  const radios = ['t1', 't2', 't3'];
+  let current = 0;
+
+  function nextTestimonial() {
+    current = (current + 1) % radios.length;
+    const radio = document.getElementById(radios[current]) as HTMLInputElement;
+    if (radio) radio.checked = true;
+  }
+
+  // Ensure dots update active state
+  const updateDots = () => {
+    const dots = document.querySelectorAll('.testimonial-dot');
+    dots.forEach((dot, i) => {
+      const radio = document.getElementById(radios[i]) as HTMLInputElement;
+      if (radio?.checked) {
+        (dot as HTMLElement).style.width = '2rem';
+        (dot as HTMLElement).style.backgroundColor = 'hsl(var(--accent))';
+      } else {
+        (dot as HTMLElement).style.width = '0.5rem';
+        (dot as HTMLElement).style.backgroundColor = '';
+      }
+    });
+  };
+
+  radios.forEach((id) => {
+    document.getElementById(id)?.addEventListener('change', updateDots);
+  });
+
+  updateDots();
+
+  const timer = setInterval(nextTestimonial, 5000);
+
+  // Pause on hover
+  const section = document.querySelector('[data-animate]');
+</script>

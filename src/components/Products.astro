@@ -1,0 +1,392 @@
+---
+import bizhubC251i from "@/assets/products/bizhub-c251i-nobg.webp";
+import bizhub300i from "@/assets/products/bizhub-300i-nobg.webp";
+import bizhubC3321i from "@/assets/products/bizhub-c3321i-nobg.webp";
+
+const newProducts = [
+  {
+    name: "bizhub C251i",
+    category: "Kolorowy A3",
+    type: "A3 Kolor MFP",
+    speed: "25 str/min",
+    description: "Idealny dla średnich biur potrzebujących wysokiej jakości druku kolorowego w formacie A3.",
+    image: bizhubC251i.src,
+    alt: "Konica Minolta bizhub C251i - urządzenie wielofunkcyjne A3 kolor",
+    bgColor: "bg-gradient-to-br from-slate-100 via-slate-50 to-white",
+    features: ["Druk, kopia, skan, faks", "Duplex automatyczny", "Panel dotykowy 10.1\"", "Bezpieczeństwo danych"],
+    targetSegment: "Średnie biura (10-30 osób)",
+    monthlyVolume: "do 15 000 str/mies.",
+    badge: "Bestseller",
+    badgeColor: "bg-accent text-white",
+  },
+  {
+    name: "bizhub 300i",
+    category: "Mono A3",
+    type: "A3 Mono MFP",
+    speed: "30 str/min",
+    description: "Niezawodne urządzenie monochromatyczne dla firm z dużą ilością dokumentów.",
+    image: bizhub300i.src,
+    alt: "Konica Minolta bizhub 300i - ekonomiczne urządzenie wielofunkcyjne A3 mono",
+    bgColor: "bg-gradient-to-br from-amber-50 via-orange-50 to-white",
+    features: ["Druk, kopia, skan", "Wysoka wydajność", "Niski koszt wydruku", "Opcja finiszerów"],
+    targetSegment: "Firmy z dużym obiegiem dokumentów",
+    monthlyVolume: "do 20 000 str/mies.",
+    badge: "Ekonomiczny wybór",
+    badgeColor: "bg-emerald-500 text-white",
+  },
+  {
+    name: "bizhub C3321i",
+    category: "Kompaktowy A4",
+    type: "A4 Kolor MFP",
+    speed: "33 str/min",
+    description: "Kompaktowe rozwiązanie kolorowe A4 idealne dla mniejszych przestrzeni biurowych.",
+    image: bizhubC3321i.src,
+    alt: "Konica Minolta bizhub C3321i - kompaktowe urządzenie wielofunkcyjne A4 kolor",
+    bgColor: "bg-gradient-to-br from-sky-50 via-blue-50 to-white",
+    features: ["Kompaktowa budowa", "Druk mobilny", "Wi-Fi / NFC", "Ciche działanie"],
+    targetSegment: "Małe biura i zespoły",
+    monthlyVolume: "do 8 000 str/mies.",
+    badge: "Kompaktowy",
+    badgeColor: "bg-sky-500 text-white",
+  },
+];
+
+const usedProducts = [
+  {
+    name: "bizhub C224e / C284e / C364e",
+    category: "Kolorowy A3",
+    type: "A3 Kolor MFP",
+    speed: "22 / 28 / 36 str/min",
+    description: "Sprawdzona seria z niskim przebiegiem, idealna dla małych i średnich firm.",
+    image: bizhubC251i.src,
+    alt: "Konica Minolta bizhub C224e/C284e/C364e - poleasingowe urządzenie A3 kolor",
+    bgColor: "bg-gradient-to-br from-emerald-50 via-green-50 to-white",
+    features: ["Druk, kopia, skan, faks", "Duplex automatyczny", "Panel dotykowy"],
+    badge: "Najtańszy",
+    badgeColor: "bg-emerald-500 text-white",
+    priceNet: 2500,
+    priceGross: 3075,
+    pageCount: "~90 000",
+    condition: "Dobry",
+    canExpand: true,
+  },
+  {
+    name: "bizhub C258 / C308 / C368",
+    category: "Kolorowy A3",
+    type: "A3 Kolor MFP",
+    speed: "25 / 30 / 36 str/min",
+    description: "Nowoczesna seria z niskim przebiegiem i zaawansowanymi funkcjami.",
+    image: bizhubC251i.src,
+    alt: "Konica Minolta bizhub C258/C308/C368 - poleasingowe urządzenie A3 kolor",
+    bgColor: "bg-gradient-to-br from-blue-50 via-indigo-50 to-white",
+    features: ["Druk, kopia, skan, faks", "Panel dotykowy 9\"", "Mobilny druk"],
+    badge: "Niski przebieg",
+    badgeColor: "bg-blue-500 text-white",
+    priceNet: 4800,
+    priceGross: 5904,
+    pageCount: "~50 000",
+    condition: "Bardzo dobry",
+    canExpand: true,
+  },
+  {
+    name: "bizhub C250i / C300i / C360i",
+    category: "Kolorowy A3",
+    type: "A3 Kolor MFP",
+    speed: "25 / 30 / 36 str/min",
+    description: "Najnowsza generacja i-Series z minimalnym przebiegiem.",
+    image: bizhubC251i.src,
+    alt: "Konica Minolta bizhub C250i/C300i/C360i - poleasingowe urządzenie A3 kolor",
+    bgColor: "bg-gradient-to-br from-orange-50 via-amber-50 to-white",
+    features: ["Druk, kopia, skan, faks", "Panel 10.1\"", "Zaawansowane bezpieczeństwo"],
+    badge: "Promocja",
+    badgeColor: "bg-orange-500 text-white",
+    priceNet: 5800,
+    priceGross: 7134,
+    pageCount: "~30 000",
+    condition: "Bardzo dobry",
+    canExpand: true,
+  },
+];
+
+function formatPrice(price: number): string {
+  return price.toLocaleString('pl-PL');
+}
+---
+
+<section id="products" data-animate class="py-16 sm:py-20 lg:py-24 bg-surface scroll-mt-20 sm:scroll-mt-28 lg:scroll-mt-32">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="text-center max-w-3xl mx-auto mb-6 sm:mb-10 lg:mb-12 space-y-2 sm:space-y-4">
+      <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-2 sm:mb-4">
+        Polecane urządzenia
+      </h2>
+      <p class="text-sm sm:text-base lg:text-lg text-secondary">
+        Sprawdzone rozwiązania dla każdego typu biura i budżetu
+      </p>
+      <div class="flex flex-col items-center gap-1 sm:gap-2 pt-3 sm:pt-6">
+        <p class="text-xs sm:text-base font-medium text-foreground/80">
+          Wybierz typ urządzenia, który Cię interesuje
+        </p>
+        <svg class="w-5 sm:w-6 h-5 sm:h-6 text-accent animate-bounce-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Tab Toggle -->
+    <div class="flex justify-center mb-6 sm:mb-8 lg:mb-10">
+      <div class="relative grid w-full max-w-xs sm:max-w-md grid-cols-2 h-12 sm:h-14 p-1 bg-slate-200/70 backdrop-blur-sm rounded-full shadow-lg shadow-slate-300/40">
+        <!-- Slider indicator -->
+        <div id="tab-slider" class="absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] bg-white rounded-full transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]"></div>
+        <button
+          id="tab-new"
+          class="relative z-10 flex items-center justify-center gap-1.5 sm:gap-2 text-sm sm:text-base font-bold rounded-full transition-all duration-300 ease-out text-accent"
+          aria-pressed="true"
+          onclick="switchTab('new')"
+        >
+          <svg class="w-4 sm:w-5 h-4 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+          </svg>
+          <span class="hidden sm:inline">Fabrycznie </span>nowe
+        </button>
+        <button
+          id="tab-used"
+          class="relative z-10 flex items-center justify-center gap-1.5 sm:gap-2 text-sm sm:text-base font-bold rounded-full transition-all duration-300 ease-out text-slate-500"
+          aria-pressed="false"
+          onclick="switchTab('used')"
+        >
+          <svg class="w-4 sm:w-5 h-4 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          Poleasingowe
+        </button>
+      </div>
+    </div>
+
+    <!-- New Products -->
+    <div id="products-new" class="mt-0">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 lg:gap-10 mb-10 sm:mb-12 lg:mb-16">
+        {newProducts.map((product) => (
+          <div class="group bg-card rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-accent/10 transition-all duration-300 border border-border/50 hover:border-accent/30 hover:-translate-y-2 cursor-pointer">
+            <div class={`aspect-[4/3] ${product.bgColor} flex items-center justify-center relative`}>
+              {product.badge && (
+                <span class={`absolute top-2 right-2 sm:top-3 sm:right-3 z-10 text-xs font-medium px-2 sm:px-3 py-1 rounded-full shadow-lg ${product.badgeColor}`}>
+                  {product.badge}
+                </span>
+              )}
+              <img
+                src={product.image}
+                alt={product.alt}
+                loading="lazy"
+                decoding="async"
+                class="w-[70%] sm:w-[75%] h-[70%] sm:h-[75%] object-contain drop-shadow-xl"
+                width="300"
+                height="300"
+              />
+            </div>
+
+            <div class="p-4 sm:p-6 lg:p-8 space-y-3 sm:space-y-4 bg-white">
+              <span class="text-xs sm:text-sm text-secondary font-medium tracking-wide uppercase">
+                {product.category}
+              </span>
+
+              <h3 class="text-lg sm:text-xl lg:text-2xl font-semibold text-foreground leading-tight">
+                {product.name}
+              </h3>
+
+              <div class="flex items-center gap-2 text-xs sm:text-sm text-secondary">
+                <span class="flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                  {product.type}
+                </span>
+                <span class="text-border">•</span>
+                <span>{product.speed}</span>
+              </div>
+
+              <ul class="space-y-1 sm:space-y-1.5 pt-1 sm:pt-2">
+                {product.features.map((feature) => (
+                  <li class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-secondary">
+                    <svg class="w-3.5 sm:w-4 h-3.5 sm:h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+
+              <div class="flex flex-col gap-1 sm:gap-1.5 pt-1 sm:pt-2 border-t border-border/50">
+                <div class="flex items-center gap-1.5 sm:gap-2 text-xs text-muted-foreground">
+                  <svg class="w-3 sm:w-3.5 h-3 sm:h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                  </svg>
+                  {product.targetSegment}
+                </div>
+                <div class="flex items-center gap-1.5 sm:gap-2 text-xs text-muted-foreground">
+                  <svg class="w-3 sm:w-3.5 h-3 sm:h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                  </svg>
+                  {product.monthlyVolume}
+                </div>
+              </div>
+
+              <div class="pt-3 sm:pt-4">
+                <button
+                  onclick="document.getElementById('contact')?.scrollIntoView({behavior:'smooth',block:'start'})"
+                  class="w-full bg-accent text-white hover:bg-accent/90 rounded-lg sm:rounded-xl h-11 sm:h-12 text-sm sm:text-base font-medium transition-all duration-300 hover:shadow-lg hover:shadow-accent/25 min-h-[44px] cursor-pointer"
+                >
+                  Zapytaj o cenę
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Used Products -->
+    <div id="products-used" class="mt-0 hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 lg:gap-10 mb-10 sm:mb-12 lg:mb-16">
+        {usedProducts.map((product) => (
+          <div class="group bg-card rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-accent/10 transition-all duration-300 border border-border/50 hover:border-accent/30 hover:-translate-y-2 cursor-pointer">
+            <div class={`aspect-[4/3] ${product.bgColor} flex items-center justify-center relative`}>
+              {product.badge && (
+                <span class={`absolute top-2 right-2 sm:top-3 sm:right-3 z-10 text-xs font-medium px-2 sm:px-3 py-1 rounded-full shadow-lg ${product.badgeColor}`}>
+                  {product.badge}
+                </span>
+              )}
+              <img
+                src={product.image}
+                alt={product.alt}
+                loading="lazy"
+                decoding="async"
+                class="w-[70%] sm:w-[75%] h-[70%] sm:h-[75%] object-contain drop-shadow-xl"
+                width="300"
+                height="300"
+              />
+            </div>
+
+            <div class="p-4 sm:p-6 lg:p-8 space-y-3 sm:space-y-4 bg-white">
+              <span class="text-xs sm:text-sm text-secondary font-medium tracking-wide uppercase">
+                {product.category} • Poleasingowe
+              </span>
+
+              <h3 class="text-lg sm:text-xl lg:text-2xl font-semibold text-foreground leading-tight">
+                {product.name}
+              </h3>
+
+              <!-- Price Section -->
+              <div class="relative bg-gradient-to-br from-emerald-50 via-white to-green-50 rounded-lg sm:rounded-xl p-3 sm:p-5 border-2 border-emerald-200 overflow-hidden">
+                <div class="absolute -right-4 sm:-right-6 -bottom-4 sm:-bottom-6 w-14 sm:w-20 h-14 sm:h-20 bg-emerald-200/40 rounded-full"></div>
+                <div class="absolute -left-3 sm:-left-4 -top-3 sm:-top-4 w-8 sm:w-12 h-8 sm:h-12 bg-green-200/30 rounded-full"></div>
+                <div class="relative text-center">
+                  <span class="text-emerald-600 text-xs font-semibold uppercase tracking-widest">Cena już od</span>
+                  <div class="text-2xl sm:text-3xl lg:text-4xl font-black mt-1 sm:mt-2 bg-gradient-to-r from-emerald-600 to-green-500 bg-clip-text text-transparent">
+                    {formatPrice(product.priceNet)} zł
+                  </div>
+                  <span class="text-xs sm:text-sm text-emerald-600 font-medium">netto</span>
+                  <div class="text-xs sm:text-sm text-emerald-600/70 mt-1">
+                    ({formatPrice(product.priceGross)} zł brutto)
+                  </div>
+                  <div class="flex items-center justify-center gap-1.5 sm:gap-2 mt-2 sm:mt-3 bg-emerald-100 rounded-full px-3 sm:px-4 py-1 sm:py-1.5 w-fit mx-auto">
+                    <svg class="w-4 sm:w-5 h-4 sm:h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                    </svg>
+                    <span class="text-xs sm:text-sm font-bold text-emerald-700">-60% vs nowe</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Condition & Stats -->
+              <ul class="space-y-1 sm:space-y-1.5 pt-1 sm:pt-2">
+                <li class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-secondary">
+                  <svg class="w-3.5 sm:w-4 h-3.5 sm:h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                  </svg>
+                  Stan: {product.condition}
+                </li>
+                <li class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-secondary">
+                  <svg class="w-3.5 sm:w-4 h-3.5 sm:h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                  </svg>
+                  Przebieg: {product.pageCount} wydruków
+                </li>
+                {product.canExpand && (
+                  <li class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-secondary">
+                    <svg class="w-3.5 sm:w-4 h-3.5 sm:h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    Możliwość rozbudowy
+                  </li>
+                )}
+              </ul>
+
+              <div class="pt-3 sm:pt-4">
+                <button
+                  onclick="document.getElementById('contact')?.scrollIntoView({behavior:'smooth',block:'start'})"
+                  class="w-full bg-accent text-white hover:bg-accent/90 rounded-lg sm:rounded-xl h-11 sm:h-12 text-sm sm:text-base font-medium transition-all duration-300 hover:shadow-lg hover:shadow-accent/25 min-h-[44px] cursor-pointer"
+                >
+                  Zapytaj o dostępność
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- CTA to All Products -->
+    <div class="text-center mt-10 sm:mt-12 lg:mt-16">
+      <div class="inline-flex flex-col items-center gap-3 sm:gap-4 px-4">
+        <p class="text-sm sm:text-base text-secondary text-center">
+          Szukasz innego modelu? W ofercie mamy ponad 20 urządzeń.
+        </p>
+        <a
+          href="/urzadzenia"
+          class="group inline-flex items-center justify-center gap-2 sm:gap-3 bg-accent hover:bg-accent/90 text-white rounded-xl sm:rounded-2xl px-8 sm:px-12 py-4 sm:py-5 text-base sm:text-lg font-semibold transition-all duration-300 w-full sm:w-auto min-h-[56px] hover:scale-105"
+        >
+          Zobacz pełny katalog
+          <svg class="w-5 sm:w-6 h-5 sm:h-6 transition-transform group-hover:translate-x-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function switchTab(tab: 'new' | 'used') {
+    const newPanel = document.getElementById('products-new');
+    const usedPanel = document.getElementById('products-used');
+    const slider = document.getElementById('tab-slider');
+    const tabNew = document.getElementById('tab-new');
+    const tabUsed = document.getElementById('tab-used');
+
+    if (!newPanel || !usedPanel || !slider || !tabNew || !tabUsed) return;
+
+    if (tab === 'new') {
+      newPanel.classList.remove('hidden');
+      usedPanel.classList.add('hidden');
+      slider.style.transform = 'translateX(0)';
+      tabNew.classList.add('text-accent');
+      tabNew.classList.remove('text-slate-500');
+      tabUsed.classList.add('text-slate-500');
+      tabUsed.classList.remove('text-accent');
+      tabNew.setAttribute('aria-pressed', 'true');
+      tabUsed.setAttribute('aria-pressed', 'false');
+    } else {
+      usedPanel.classList.remove('hidden');
+      newPanel.classList.add('hidden');
+      slider.style.transform = 'translateX(100%)';
+      tabUsed.classList.add('text-accent');
+      tabUsed.classList.remove('text-slate-500');
+      tabNew.classList.add('text-slate-500');
+      tabNew.classList.remove('text-accent');
+      tabUsed.setAttribute('aria-pressed', 'true');
+      tabNew.setAttribute('aria-pressed', 'false');
+    }
+  }
+
+  // Make switchTab available globally
+  (window as any).switchTab = switchTab;
+</script>
