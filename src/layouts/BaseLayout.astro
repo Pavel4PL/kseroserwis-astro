@@ -1,5 +1,8 @@
 ---
 import "../styles/global.css";
+import Navigation from "../components/Navigation.astro";
+import Footer from "../components/Footer.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
 
 interface Props {
   title: string;
@@ -115,15 +118,14 @@ const safeSchema = schema
     Przejdź do treści
   </a>
 
-  <!-- Navigation will be added in Task 6 as a component -->
-  <!-- For now, just render the slot -->
+  <Navigation />
 
   <main id="main-content">
     <slot />
   </main>
 
-  <!-- Footer will be added in Task 6 -->
-  <!-- WhatsAppButton will be added in Task 6 -->
+  <Footer />
+  <WhatsAppButton />
   <!-- CookieBanner React island will be added in Task 9 -->
 </body>
 </html>
