@@ -1,1 +1,422 @@
 @import "tailwindcss";
+
+/* ============================================================
+   TAILWIND V4 THEME — Design System
+   All colors MUST be HSL.
+   ============================================================ */
+
+@theme {
+  /* --- Colors --- */
+  --color-background: hsl(0 0% 100%);
+  --color-foreground: hsl(210 23% 23%);
+
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(210 23% 23%);
+
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(210 23% 23%);
+
+  --color-primary: hsl(210 23% 23%);
+  --color-primary-foreground: hsl(0 0% 100%);
+
+  /* secondary adjusted for ≥4.5:1 contrast on white (38% lightness) */
+  --color-secondary: hsl(210 20% 38%);
+  --color-secondary-foreground: hsl(0 0% 100%);
+
+  --color-muted: hsl(210 15% 97%);
+  --color-muted-foreground: hsl(210 20% 38%);
+
+  --color-accent: hsl(210 100% 45%);
+  --color-accent-foreground: hsl(0 0% 100%);
+
+  --color-success: hsl(160 84% 39%);
+
+  --color-destructive: hsl(0 84.2% 60.2%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+
+  --color-border: hsl(210 15% 92%);
+  --color-input: hsl(210 15% 92%);
+  --color-ring: hsl(199 89% 48%);
+
+  --color-surface: hsl(210 15% 97%);
+  --color-surface-hover: hsl(210 15% 95%);
+
+  --color-shadow: hsl(210 23% 23%);
+
+  /* --- Font Families --- */
+  --font-family-sans: 'Open Sans', system-ui, sans-serif;
+  --font-family-heading: 'Poppins', system-ui, sans-serif;
+
+  /* --- Border Radius --- */
+  --radius: 0.75rem;
+
+  /* --- Custom Breakpoint --- */
+  --breakpoint-xs: 375px;
+
+  /* --- Box Shadows --- */
+  --shadow-card: 0 2px 8px -2px hsl(210 23% 23% / 0.08);
+  --shadow-card-hover: 0 20px 40px -10px hsl(210 23% 23% / 0.12);
+  --shadow-premium: 0 4px 16px -4px hsl(210 23% 23% / 0.1);
+
+  /* --- Animations --- */
+  --animate-shimmer: shimmer 3s ease-in-out infinite;
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-gradient: gradient 3s ease-in-out infinite;
+  --animate-gradient-x: gradient-x 3s ease-in-out infinite;
+  --animate-bounce-subtle: bounce-subtle 2s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+
+  /* --- Keyframes --- */
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%) skewX(-12deg);
+    }
+    100% {
+      transform: translateX(200%) skewX(-12deg);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0) scale(1);
+      opacity: 0.4;
+    }
+    50% {
+      transform: translateY(-20px) scale(1.2);
+      opacity: 0.8;
+    }
+  }
+
+  @keyframes gradient {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes gradient-x {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes bounce-subtle {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(210 100% 45% / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(210 100% 45% / 0.5);
+    }
+  }
+
+  @keyframes shimmer-slide {
+    to {
+      transform: translate(calc(100cqw - 100%), 0);
+    }
+  }
+
+  @keyframes spin-around {
+    0% {
+      transform: translateZ(0) rotate(0);
+    }
+    15%, 35% {
+      transform: translateZ(0) rotate(90deg);
+    }
+    65%, 85% {
+      transform: translateZ(0) rotate(270deg);
+    }
+    100% {
+      transform: translateZ(0) rotate(360deg);
+    }
+  }
+
+  @keyframes scroll-mobile {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-1280px);
+    }
+  }
+
+  @keyframes scroll-desktop {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-1600px);
+    }
+  }
+
+  @keyframes cta-shimmer {
+    0%, 100% {
+      opacity: 0;
+      transform: translateX(-100%);
+    }
+    50% {
+      opacity: 1;
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes btn-shimmer {
+    0% {
+      left: -100%;
+    }
+    50%, 100% {
+      left: 100%;
+    }
+  }
+
+  @keyframes btn-glow-pulse {
+    0%, 100% {
+      box-shadow: 0 4px 20px -4px hsl(210 100% 45% / 0.5),
+                  0 0 0 0 hsl(210 100% 45% / 0.3);
+    }
+    50% {
+      box-shadow: 0 8px 30px -4px hsl(210 100% 45% / 0.6),
+                  0 0 20px 2px hsl(210 100% 45% / 0.2);
+    }
+  }
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* Graphite & Electric Blue color system — HSL channel values for hsl() usage */
+    --background: 0 0% 100%;
+    --foreground: 210 23% 23%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 23% 23%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 23% 23%;
+
+    --primary: 210 23% 23%;
+    --primary-foreground: 0 0% 100%;
+
+    /* secondary adjusted for ≥4.5:1 contrast on white (38% instead of 45%) */
+    --secondary: 210 20% 38%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 15% 97%;
+    --muted-foreground: 210 20% 38%;
+
+    /* Trust Blue */
+    --accent: 210 100% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Success color for prices and savings */
+    --success: 160 84% 39%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 15% 92%;
+    --input: 210 15% 92%;
+    --ring: 199 89% 48%;
+
+    --radius: 0.75rem;
+
+    /* Surface colors */
+    --surface: 210 15% 97%;
+    --surface-hover: 210 15% 95%;
+
+    /* Gradient colors — blue theme */
+    --gradient-start: 199 85% 96%;
+    --gradient-middle: 210 15% 97%;
+    --gradient-end: 199 75% 95%;
+
+    /* Shadow color */
+    --shadow: 210 23% 23%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  /* Remove 300ms touch delay */
+  a, button, [role="button"], input, select, textarea {
+    touch-action: manipulation;
+  }
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+
+@layer utilities {
+  .gradient-hero {
+    background: linear-gradient(
+      135deg,
+      hsl(210 100% 97%) 0%,
+      hsl(210 30% 98%) 35%,
+      hsl(210 60% 96%) 70%,
+      hsl(210 80% 95%) 100%
+    );
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .card-hover {
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 25px 50px -12px hsl(var(--shadow) / 0.15);
+    border-color: hsl(var(--accent) / 0.3);
+  }
+
+  /* CTA Glow Effect */
+  .cta-glow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-glow::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(90deg, transparent, hsl(var(--accent) / 0.4), transparent);
+    border-radius: inherit;
+    animation: cta-shimmer 3s ease-in-out infinite;
+    z-index: -1;
+  }
+
+  /* CTA Shimmer (alias) */
+  .cta-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-shimmer::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(90deg, transparent, hsl(var(--accent) / 0.4), transparent);
+    border-radius: inherit;
+    animation: cta-shimmer 3s ease-in-out infinite;
+    z-index: -1;
+  }
+
+  /* Featured Button Glow */
+  .featured-button-glow {
+    position: relative;
+    overflow: hidden;
+    animation: btn-glow-pulse 2s ease-in-out infinite;
+  }
+
+  .featured-button-glow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    animation: btn-shimmer 2.5s ease-in-out infinite;
+  }
+
+  /* Highlighted Card */
+  .card-highlighted {
+    position: relative;
+    background: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(var(--accent) / 0.03) 100%);
+  }
+
+  .card-highlighted::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, hsl(var(--accent) / 0.5), hsl(var(--accent) / 0.2));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Scrollbar hide */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ============================================================
+   CLIENTS CAROUSEL
+   ============================================================ */
+
+.animate-scroll {
+  animation: scroll-mobile 15s linear infinite;
+}
+
+@media (min-width: 768px) {
+  .animate-scroll {
+    animation: scroll-desktop 25s linear infinite;
+  }
+}
+
+.animate-scroll:hover {
+  animation-play-state: paused;
+}
+
+/* ============================================================
+   PREFERS-REDUCED-MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
