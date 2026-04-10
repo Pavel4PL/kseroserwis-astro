@@ -9,7 +9,9 @@ export default defineConfig({
   output: "static",
   integrations: [
     react(),
-    sitemap(),
+    sitemap({
+      filter: (page) => !page.includes('/admin/'),
+    }),
   ],
   vite: {
     plugins: [tailwindcss()],
