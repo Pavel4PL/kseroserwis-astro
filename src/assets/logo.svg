@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="400" height="120" viewBox="0 0 400 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- POZIOM C: Odważna alternatywa - abstrakcyjny monogram K z elementami dokumentów -->
+  
+  <defs>
+    <!-- Gradient turkusowo-granatowy -->
+    <linearGradient id="brandGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1D8A7E"/>
+      <stop offset="100%" style="stop-color:#2C3E50"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Abstrakcyjny monogram K z dokumentami -->
+  <g id="monogram-k">
+    <!-- Pionowa linia K -->
+    <rect x="20" y="15" width="12" height="90" rx="4" fill="url(#brandGradient)"/>
+    
+    <!-- Ukośne ramię górne K - stylizowane jako dokument -->
+    <path d="M32 50 L70 18 L78 18 L78 28 L38 55 Z" fill="#1D8A7E"/>
+    
+    <!-- Ukośne ramię dolne K - stylizowane jako dokument -->
+    <path d="M32 65 L70 97 L78 97 L78 87 L38 60 Z" fill="#2C3E50"/>
+    
+    <!-- Małe linie symbolizujące tekst na dokumentach -->
+    <line x1="55" y1="26" x2="70" y2="26" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+    <line x1="58" y1="32" x2="68" y2="32" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+    
+    <line x1="55" y1="89" x2="70" y2="89" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+    <line x1="58" y1="83" x2="68" y2="83" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+  </g>
+  
+  <!-- Tekst -->
+  <g id="text-modern">
+    <!-- KSEROSERWIS - nowoczesna czcionka -->
+    <text x="105" y="55" font-family="'Clash Display', 'Montserrat', Arial, sans-serif" font-size="30" font-weight="700" fill="#1E2D3D" letter-spacing="1">KSEROSERWIS</text>
+    
+    <!-- CHYŁA - lekka waga -->
+    <text x="105" y="82" font-family="'DM Sans', 'Inter', Arial, sans-serif" font-size="16" font-weight="300" fill="#1E2D3D" letter-spacing="5">CHYŁA</text>
+    
+    <!-- Subtelny tagline -->
+    <text x="105" y="102" font-family="'DM Sans', 'Inter', Arial, sans-serif" font-size="10" font-weight="400" fill="#1D8A7E" letter-spacing="1">PARTNER KONICA MINOLTA</text>
+  </g>
+  
+</svg>
