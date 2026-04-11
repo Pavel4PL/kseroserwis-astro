@@ -7,12 +7,15 @@ const cityLinks = [
   { name: "Miastko", slug: "miastko" },
   { name: "Sławno", slug: "slawno" },
 ];
+
+import Reveal from "./Reveal.tsx";
 ---
 
-<section data-animate class="py-16 sm:py-20 lg:py-24 bg-surface scroll-mt-20 sm:scroll-mt-28 lg:scroll-mt-32" id="coverage">
+<section class="py-16 sm:py-20 lg:py-24 bg-surface scroll-mt-20 sm:scroll-mt-28 lg:scroll-mt-32" id="coverage">
   <div class="container mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-16 items-center">
       <!-- Content -->
+      <Reveal client:visible variant="left">
       <div class="space-y-6 sm:space-y-8">
         <div class="space-y-3 sm:space-y-4">
           <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
@@ -47,8 +50,10 @@ const cityLinks = [
           </p>
         </div>
       </div>
+      </Reveal>
 
       <!-- Map placeholder (SVG map of Pomerania region) -->
+      <Reveal client:visible variant="scale" delay={0.2}>
       <div class="relative h-[280px] sm:h-[350px] lg:h-[500px] bg-accent/5 rounded-xl sm:rounded-2xl flex items-center justify-center overflow-hidden">
         <div class="text-center p-8">
           <svg class="w-24 h-24 text-accent/30 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -63,6 +68,7 @@ const cityLinks = [
           </div>
         </div>
       </div>
+      </Reveal>
     </div>
   </div>
 </section>

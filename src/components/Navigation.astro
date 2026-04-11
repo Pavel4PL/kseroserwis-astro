@@ -26,16 +26,17 @@ const navLinks = [
 <nav
   id="main-nav"
   class="fixed z-50 transition-all duration-500 top-0 left-0 right-0 lg:top-4 lg:left-6 lg:right-6"
+  transition:persist
 >
   <div class="mx-auto max-w-7xl bg-background/80 backdrop-blur-xl lg:rounded-2xl border border-transparent transition-all duration-500 shadow-none" id="nav-glass">
     <div class="px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-14 sm:h-16 lg:h-[72px]">
+    <div class="flex items-center justify-between h-14 sm:h-16 lg:h-[72px] transition-[height] duration-300" id="nav-bar">
       <!-- Logo -->
       <a href="/" class="flex items-center" aria-label="Kseroserwis Chyła - strona główna">
         <img
           src={logo.src}
           alt="Kseroserwis Chyła Logo"
-          class="h-8 sm:h-9 lg:h-11 w-auto"
+          class="h-8 sm:h-9 lg:h-11 w-auto transition-transform duration-300" id="nav-logo"
           width={logo.width}
           height={logo.height}
         />
@@ -49,7 +50,7 @@ const navLinks = [
               <a
                 href={link.href}
                 data-scroll-to={link.scrollTo}
-                class={`text-sm font-medium transition-colors ${pathname === link.href ? "text-foreground font-semibold" : "text-secondary hover:text-foreground"}`}
+                class={`text-sm font-medium transition-colors link-underline ${pathname === link.href ? "text-foreground font-semibold" : "text-secondary hover:text-foreground"}`}
               >
                 {link.label}
               </a>
@@ -58,7 +59,7 @@ const navLinks = [
           return (
             <a
               href={link.href}
-              class={`text-sm font-medium transition-colors ${pathname === link.href ? "text-foreground font-semibold" : "text-secondary hover:text-foreground"}`}
+              class={`text-sm font-medium transition-colors link-underline ${pathname === link.href ? "text-foreground font-semibold" : "text-secondary hover:text-foreground"}`}
             >
               {link.label}
             </a>
@@ -188,81 +189,87 @@ const navLinks = [
 </nav>
 
 <script>
-  // Hamburger menu toggle
-  const menuBtn = document.getElementById('mobile-menu-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const hamburgerIcon = document.getElementById('hamburger-icon');
-  const closeIcon = document.getElementById('close-icon');
+  document.addEventListener('astro:page-load', () => {
+    // Hamburger menu toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+    const closeIcon = document.getElementById('close-icon');
 
-  menuBtn?.addEventListener('click', () => {
-    const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
-    menuBtn.setAttribute('aria-expanded', String(!expanded));
-    mobileMenu?.classList.toggle('hidden');
-    hamburgerIcon?.classList.toggle('hidden');
-    closeIcon?.classList.toggle('hidden');
-  });
+    menuBtn?.addEventListener('click', () => {
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!expanded));
+      mobileMenu?.classList.toggle('hidden');
+      hamburgerIcon?.classList.toggle('hidden');
+      closeIcon?.classList.toggle('hidden');
+    });
 
-  // Cities dropdown
-  const citiesBtn = document.getElementById('cities-dropdown-btn');
-  const citiesMenu = document.getElementById('cities-dropdown');
-  const citiesChevron = document.getElementById('cities-chevron');
+    // Cities dropdown
+    const citiesBtn = document.getElementById('cities-dropdown-btn');
+    const citiesMenu = document.getElementById('cities-dropdown');
+    const citiesChevron = document.getElementById('cities-chevron');
 
-  citiesBtn?.addEventListener('click', () => {
-    const expanded = citiesBtn.getAttribute('aria-expanded') === 'true';
-    citiesBtn.setAttribute('aria-expanded', String(!expanded));
-    citiesMenu?.classList.toggle('hidden');
-    citiesChevron?.classList.toggle('rotate-180');
-  });
+    citiesBtn?.addEventListener('click', () => {
+      const expanded = citiesBtn.getAttribute('aria-expanded') === 'true';
+      citiesBtn.setAttribute('aria-expanded', String(!expanded));
+      citiesMenu?.classList.toggle('hidden');
+      citiesChevron?.classList.toggle('rotate-180');
+    });
 
-  // Close dropdown on Escape
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      citiesMenu?.classList.add('hidden');
-      citiesBtn?.setAttribute('aria-expanded', 'false');
-      citiesChevron?.classList.remove('rotate-180');
-      mobileMenu?.classList.add('hidden');
-      menuBtn?.setAttribute('aria-expanded', 'false');
-      hamburgerIcon?.classList.remove('hidden');
-      closeIcon?.classList.add('hidden');
-    }
-  });
-
-  // Close dropdown on click outside
-  document.addEventListener('click', (e) => {
-    const target = e.target as HTMLElement;
-    if (!citiesBtn?.contains(target) && !citiesMenu?.contains(target)) {
-      citiesMenu?.classList.add('hidden');
-      citiesBtn?.setAttribute('aria-expanded', 'false');
-      citiesChevron?.classList.remove('rotate-180');
-    }
-  });
-
-  // Smooth scroll to section
-  document.querySelectorAll('[data-scroll-to]').forEach((el) => {
-    el.addEventListener('click', (e) => {
-      const id = (el as HTMLElement).getAttribute('data-scroll-to');
-      // Only intercept if we're already on the homepage
-      if (id && window.location.pathname === '/') {
-        e.preventDefault();
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        // Close mobile menu if open
+    // Close dropdown on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        citiesMenu?.classList.add('hidden');
+        citiesBtn?.setAttribute('aria-expanded', 'false');
+        citiesChevron?.classList.remove('rotate-180');
         mobileMenu?.classList.add('hidden');
         menuBtn?.setAttribute('aria-expanded', 'false');
         hamburgerIcon?.classList.remove('hidden');
         closeIcon?.classList.add('hidden');
       }
     });
-  });
 
-  // Scroll-dependent nav background / shadow — floating glass effect
-  window.addEventListener('scroll', () => {
+    // Close dropdown on click outside
+    document.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      if (!citiesBtn?.contains(target) && !citiesMenu?.contains(target)) {
+        citiesMenu?.classList.add('hidden');
+        citiesBtn?.setAttribute('aria-expanded', 'false');
+        citiesChevron?.classList.remove('rotate-180');
+      }
+    });
+
+    // Smooth scroll to section
+    document.querySelectorAll('[data-scroll-to]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        const id = (el as HTMLElement).getAttribute('data-scroll-to');
+        if (id && window.location.pathname === '/') {
+          e.preventDefault();
+          document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          mobileMenu?.classList.add('hidden');
+          menuBtn?.setAttribute('aria-expanded', 'false');
+          hamburgerIcon?.classList.remove('hidden');
+          closeIcon?.classList.add('hidden');
+        }
+      });
+    });
+
+    // Scroll-dependent nav background / shadow / shrink — floating glass effect
     const navGlass = document.getElementById('nav-glass');
-    if (window.scrollY > 20) {
-      navGlass?.classList.add('shadow-lg', 'border-border/60', 'bg-background/95');
-      navGlass?.classList.remove('shadow-none', 'border-transparent', 'bg-background/80');
-    } else {
-      navGlass?.classList.remove('shadow-lg', 'border-border/60', 'bg-background/95');
-      navGlass?.classList.add('shadow-none', 'border-transparent', 'bg-background/80');
-    }
+    const navBar = document.getElementById('nav-bar');
+    const navLogo = document.getElementById('nav-logo');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        navGlass?.classList.add('shadow-lg', 'border-border/60', 'bg-background/95');
+        navGlass?.classList.remove('shadow-none', 'border-transparent', 'bg-background/80');
+        navBar?.classList.add('lg:!h-[64px]');
+        navLogo?.classList.add('lg:scale-90');
+      } else {
+        navGlass?.classList.remove('shadow-lg', 'border-border/60', 'bg-background/95');
+        navGlass?.classList.add('shadow-none', 'border-transparent', 'bg-background/80');
+        navBar?.classList.remove('lg:!h-[64px]');
+        navLogo?.classList.remove('lg:scale-90');
+      }
+    }, { passive: true });
   });
 </script>

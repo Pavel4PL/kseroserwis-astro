@@ -25,24 +25,29 @@ const testimonials = [
     initial: "K",
   },
 ];
+
+import Reveal from "./Reveal.tsx";
 ---
 
-<section data-animate class="py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-background to-surface">
+<section class="py-12 sm:py-16 lg:py-20 bg-background">
   <div class="container mx-auto px-4 sm:px-6 lg:px-8">
     <!-- Header -->
-    <div class="text-center mb-8 sm:mb-12 lg:mb-16">
-      <p class="text-accent font-medium tracking-wider uppercase text-xs sm:text-sm mb-2 sm:mb-4">
-        REFERENCJE
-      </p>
-      <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-3 sm:mb-4">
-        Zaufali nam profesjonaliści
-      </h2>
-      <p class="text-secondary text-sm sm:text-base lg:text-lg max-w-2xl mx-auto">
-        Zaufali nam przedsiębiorcy z całego Pomorza. Poznaj ich opinie.
-      </p>
-    </div>
+    <Reveal client:visible variant="up">
+      <div class="text-center mb-8 sm:mb-12 lg:mb-16">
+        <p class="text-accent font-medium tracking-wider uppercase text-xs sm:text-sm mb-2 sm:mb-4">
+          REFERENCJE
+        </p>
+        <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-3 sm:mb-4">
+          Zaufali nam profesjonaliści
+        </h2>
+        <p class="text-secondary text-sm sm:text-base lg:text-lg max-w-2xl mx-auto">
+          Zaufali nam przedsiębiorcy z całego Pomorza. Poznaj ich opinie.
+        </p>
+      </div>
+    </Reveal>
 
     <!-- CSS-only carousel using radio buttons -->
+    <Reveal client:visible variant="fade" delay={0.2}>
     <div class="max-w-2xl mx-auto">
       <div class="relative">
         <!-- Radio buttons (hidden) -->
@@ -107,6 +112,7 @@ const testimonials = [
         Kliknij kropkę lub zaczekaj na automatyczną zmianę
       </p>
     </div>
+    </Reveal>
   </div>
 </section>
 

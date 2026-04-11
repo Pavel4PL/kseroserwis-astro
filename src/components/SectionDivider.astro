@@ -1,0 +1,22 @@
+---
+interface Props {
+  color?: string;
+  flip?: boolean;
+}
+
+const { color = "var(--color-surface)", flip = false } = Astro.props;
+---
+
+<div class={`relative -mt-px ${flip ? "rotate-180" : ""}`} aria-hidden="true">
+  <svg
+    viewBox="0 0 1440 48"
+    fill="none"
+    preserveAspectRatio="none"
+    class="block w-full h-6 sm:h-10 lg:h-12"
+  >
+    <path
+      d="M0 48h1440V0C1200 40 240 40 0 0v48z"
+      fill={color}
+    />
+  </svg>
+</div>

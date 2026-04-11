@@ -7,12 +7,15 @@ const highlights = [
   "Bezpośrednie wsparcie producenta",
   "Gwarancję jakości usług",
 ];
+
+import Reveal from "./Reveal.tsx";
 ---
 
-<section id="about" data-animate class="py-16 sm:py-20 lg:py-24 bg-background scroll-mt-20 sm:scroll-mt-28 lg:scroll-mt-32">
+<section id="about" class="py-16 sm:py-20 lg:py-24 bg-background scroll-mt-20 sm:scroll-mt-28 lg:scroll-mt-32">
   <div class="container mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-16 items-center">
       <!-- Image -->
+      <Reveal client:visible variant="scale">
       <div class="order-2 lg:order-1">
         <div class="relative h-[280px] sm:h-[350px] lg:h-[500px]">
           <div class="w-full h-full bg-accent/5 rounded-xl sm:rounded-2xl flex items-center justify-center p-6 sm:p-8 lg:p-12">
@@ -28,8 +31,10 @@ const highlights = [
           </div>
         </div>
       </div>
+      </Reveal>
 
       <!-- Content -->
+      <Reveal client:visible variant="right" delay={0.15}>
       <div class="order-1 lg:order-2 space-y-6 sm:space-y-8">
         <div class="space-y-3 sm:space-y-4">
           <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
@@ -62,6 +67,7 @@ const highlights = [
           </p>
         </div>
       </div>
+      </Reveal>
     </div>
   </div>
 </section>

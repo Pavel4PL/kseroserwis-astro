@@ -1,4 +1,5 @@
 ---
+import Reveal from "./Reveal.tsx";
 import bizhubC251i from "@/assets/products/bizhub-c251i-nobg.webp";
 import bizhub300i from "@/assets/products/bizhub-300i-nobg.webp";
 import bizhubC3321i from "@/assets/products/bizhub-c3321i-nobg.webp";
@@ -113,25 +114,27 @@ function formatPrice(price: number): string {
 }
 ---
 
-<section id="products" data-animate class="py-16 sm:py-20 lg:py-24 bg-surface scroll-mt-20 sm:scroll-mt-28 lg:scroll-mt-32">
+<section id="products" class="py-16 sm:py-20 lg:py-24 bg-surface scroll-mt-20 sm:scroll-mt-28 lg:scroll-mt-32">
   <div class="container mx-auto px-4 sm:px-6 lg:px-8">
     <!-- Header -->
-    <div class="text-center max-w-3xl mx-auto mb-6 sm:mb-10 lg:mb-12 space-y-2 sm:space-y-4">
-      <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-2 sm:mb-4">
-        Polecane urządzenia
-      </h2>
-      <p class="text-sm sm:text-base lg:text-lg text-secondary">
-        Sprawdzone rozwiązania dla każdego typu biura i budżetu
-      </p>
-      <div class="flex flex-col items-center gap-1 sm:gap-2 pt-3 sm:pt-6">
-        <p class="text-xs sm:text-base font-medium text-foreground/80">
-          Wybierz typ urządzenia, który Cię interesuje
+    <Reveal client:visible variant="up">
+      <div class="text-center max-w-3xl mx-auto mb-6 sm:mb-10 lg:mb-12 space-y-2 sm:space-y-4">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-2 sm:mb-4">
+          Polecane urządzenia
+        </h2>
+        <p class="text-sm sm:text-base lg:text-lg text-secondary">
+          Sprawdzone rozwiązania dla każdego typu biura i budżetu
         </p>
-        <svg class="w-5 sm:w-6 h-5 sm:h-6 text-accent animate-bounce-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-        </svg>
+        <div class="flex flex-col items-center gap-1 sm:gap-2 pt-3 sm:pt-6">
+          <p class="text-xs sm:text-base font-medium text-foreground/80">
+            Wybierz typ urządzenia, który Cię interesuje
+          </p>
+          <svg class="w-5 sm:w-6 h-5 sm:h-6 text-accent animate-bounce-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
       </div>
-    </div>
+    </Reveal>
 
     <!-- Tab Toggle -->
     <div class="flex justify-center mb-6 sm:mb-8 lg:mb-10">
@@ -166,7 +169,8 @@ function formatPrice(price: number): string {
     <!-- New Products -->
     <div id="products-new" class="mt-0">
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 lg:gap-10 mb-10 sm:mb-12 lg:mb-16">
-        {newProducts.map((product) => (
+        {newProducts.map((product, index) => (
+          <Reveal client:visible variant="up" delay={index * 0.12}>
           <div class="group bg-card rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-accent/10 transition-all duration-300 border border-border/50 hover:border-accent/30 hover:-translate-y-2 cursor-pointer">
             <div class={`aspect-[4/3] ${product.bgColor} flex items-center justify-center relative`}>
               {product.badge && (
@@ -239,6 +243,7 @@ function formatPrice(price: number): string {
               </div>
             </div>
           </div>
+          </Reveal>
         ))}
       </div>
     </div>
@@ -246,7 +251,8 @@ function formatPrice(price: number): string {
     <!-- Used Products -->
     <div id="products-used" class="mt-0 hidden">
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 lg:gap-10 mb-10 sm:mb-12 lg:mb-16">
-        {usedProducts.map((product) => (
+        {usedProducts.map((product, index) => (
+          <Reveal client:visible variant="up" delay={index * 0.12}>
           <div class="group bg-card rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-accent/10 transition-all duration-300 border border-border/50 hover:border-accent/30 hover:-translate-y-2 cursor-pointer">
             <div class={`aspect-[4/3] ${product.bgColor} flex items-center justify-center relative`}>
               {product.badge && (
@@ -330,6 +336,7 @@ function formatPrice(price: number): string {
               </div>
             </div>
           </div>
+          </Reveal>
         ))}
       </div>
     </div>
