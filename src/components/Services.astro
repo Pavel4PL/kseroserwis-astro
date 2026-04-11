@@ -60,9 +60,9 @@ const services = [
       </div>
 
       <!-- Right Column - Services -->
-      <div class="space-y-4 sm:space-y-5">
+      <div>
         {services.map((service, index) => (
-          <Reveal client:visible variant={index % 2 === 0 ? "left" : "right"} delay={index * 0.1}>
+          <Reveal client:visible variant={index % 2 === 0 ? "left" : "right"} delay={index * 0.1} className={index > 0 ? "mt-4 sm:mt-5" : ""}>
           <div
             class={`group flex items-start gap-4 sm:gap-5 p-5 sm:p-6 rounded-xl sm:rounded-2xl border-2 border-border bg-card hover:border-accent/40 hover:shadow-2xl hover:shadow-accent/10 transition-all duration-500 ease-out hover:-translate-y-1 touch-manipulation${service.scrollTo ? ' cursor-pointer' : ''}`}
             onclick={service.scrollTo ? `document.getElementById('${service.scrollTo}')?.scrollIntoView({behavior:'smooth',block:'start'})` : undefined}

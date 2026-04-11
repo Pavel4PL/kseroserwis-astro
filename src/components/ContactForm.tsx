@@ -216,7 +216,7 @@ const ContactForm = () => {
             {/* Office Image */}
             <div className="mt-6 sm:mt-8 rounded-xl sm:rounded-2xl overflow-hidden shadow-lg">
               <img
-                src="/src/assets/contact-office.webp"
+                src="/images/contact-office.webp"
                 alt="Nowoczesne biuro Kseroserwis Chyła - profesjonalne doradztwo"
                 className="w-full h-48 sm:h-56 lg:h-64 object-cover"
               />
