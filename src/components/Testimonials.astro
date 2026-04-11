@@ -30,14 +30,14 @@ const testimonials = [
 <section data-animate class="py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-background to-surface">
   <div class="container mx-auto px-4 sm:px-6 lg:px-8">
     <!-- Header -->
-    <div class="text-center mb-12 sm:mb-16">
-      <p class="text-accent font-medium tracking-wider uppercase text-sm mb-4">
+    <div class="text-center mb-8 sm:mb-12 lg:mb-16">
+      <p class="text-accent font-medium tracking-wider uppercase text-xs sm:text-sm mb-2 sm:mb-4">
         REFERENCJE
       </p>
-      <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+      <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-3 sm:mb-4">
         Zaufali nam profesjonaliści
       </h2>
-      <p class="text-secondary text-lg max-w-2xl mx-auto">
+      <p class="text-secondary text-sm sm:text-base lg:text-lg max-w-2xl mx-auto">
         Zaufali nam przedsiębiorcy z całego Pomorza. Poznaj ich opinie.
       </p>
     </div>
@@ -51,7 +51,7 @@ const testimonials = [
         <input type="radio" name="testimonial" id="t3" class="sr-only" />
 
         <!-- Testimonial cards -->
-        <div class="testimonials-container overflow-hidden min-h-[280px] sm:min-h-[260px] relative">
+        <div class="testimonials-container overflow-hidden min-h-[300px] sm:min-h-[270px] md:min-h-[260px] relative">
           {testimonials.map((t, i) => (
             <div
               id={`slide-t${t.id}`}

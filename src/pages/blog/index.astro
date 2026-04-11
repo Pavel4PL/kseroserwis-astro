@@ -22,27 +22,27 @@ const categories = [...new Set(posts?.map((p: any) => p.category).filter(Boolean
     { name: "Blog", url: "https://chyla.com.pl/blog" },
   ]} />
 
-  <section class="pt-24 pb-16">
-    <div class="container mx-auto px-4">
+  <section class="pt-20 sm:pt-24 pb-10 sm:pb-16">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Breadcrumb nav -->
-      <nav class="mb-8 text-sm text-secondary">
+      <nav class="mb-4 sm:mb-8 text-sm text-secondary">
         <a href="/" class="hover:text-accent">Strona główna</a>
         <span class="mx-2">/</span>
         <span>Blog</span>
       </nav>
 
-      <h1 class="text-3xl md:text-4xl font-bold mb-8">Blog</h1>
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 sm:mb-8">Blog</h1>
 
       <!-- Category filter pills (vanilla JS) -->
-      <div class="flex flex-wrap gap-2 mb-8" id="category-filter">
-        <button class="px-4 py-2 rounded-full bg-accent text-white text-sm" data-category="all">Wszystkie</button>
+      <div class="flex flex-wrap gap-2 mb-6 sm:mb-8" id="category-filter">
+        <button class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-accent text-white text-xs sm:text-sm min-h-[36px]" data-category="all">Wszystkie</button>
         {categories.map((cat) => (
-          <button class="px-4 py-2 rounded-full bg-muted text-foreground text-sm hover:bg-accent hover:text-white transition-colors" data-category={cat}>{cat}</button>
+          <button class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-muted text-foreground text-xs sm:text-sm hover:bg-accent hover:text-white transition-colors min-h-[36px]" data-category={cat}>{cat}</button>
         ))}
       </div>
 
       <!-- Blog post cards -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="posts-grid">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" id="posts-grid">
         {posts?.map((post: any) => (
           <a href={`/blog/${post.slug}`} class="group block bg-card rounded-2xl shadow-card overflow-hidden hover:shadow-card-hover transition-all" data-post-category={post.category || ""}>
             {post.cover_image && (

@@ -44,11 +44,15 @@
   --color-shadow: hsl(210 23% 23%);
 
   /* --- Font Families --- */
-  --font-family-sans: 'Open Sans', system-ui, sans-serif;
-  --font-family-heading: 'Poppins', system-ui, sans-serif;
+  --font-family-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-family-heading: 'Outfit', system-ui, sans-serif;
 
   /* --- Border Radius --- */
   --radius: 0.75rem;
+  --radius-pill: 9999px;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
 
   /* --- Custom Breakpoint --- */
   --breakpoint-xs: 375px;
@@ -194,6 +198,54 @@
                   0 0 20px 2px hsl(210 100% 45% / 0.2);
     }
   }
+
+  /* --- Dreelio-inspired reveal animations --- */
+  @keyframes reveal-up {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes reveal-scale {
+    0% {
+      opacity: 0;
+      transform: scale(0.95) translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @keyframes reveal-fade {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes stagger-in {
+    0% {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  --animate-reveal-up: reveal-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-reveal-scale: reveal-scale 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-reveal-fade: reveal-fade 0.6s ease both;
+  --animate-stagger-in: stagger-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* ============================================================
@@ -258,16 +310,24 @@
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
-    font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
+    font-feature-settings: 'cv11', 'ss01';
+    font-variation-settings: 'opsz' 32;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.025em;
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  h1 {
+    font-weight: 800;
+    letter-spacing: -0.04em;
   }
 
   /* Remove 300ms touch delay */

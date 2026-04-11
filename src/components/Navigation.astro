@@ -25,10 +25,11 @@ const navLinks = [
 
 <nav
   id="main-nav"
-  class="fixed z-50 transition-all duration-300 top-0 left-0 right-0 bg-background/95 backdrop-blur-md shadow-sm"
+  class="fixed z-50 transition-all duration-500 top-0 left-0 right-0 lg:top-4 lg:left-6 lg:right-6"
 >
-  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-14 sm:h-20 lg:h-24">
+  <div class="mx-auto max-w-7xl bg-background/80 backdrop-blur-xl lg:rounded-2xl border border-transparent transition-all duration-500 shadow-none" id="nav-glass">
+    <div class="px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-14 sm:h-16 lg:h-[72px]">
       <!-- Logo -->
       <a href="/" class="flex items-center" aria-label="Kseroserwis Chyła - strona główna">
         <img
@@ -110,7 +111,7 @@ const navLinks = [
         <a
           href="/#contact"
           data-scroll-to="contact"
-          class="inline-flex items-center justify-center px-4 py-2 bg-accent hover:bg-accent/90 text-accent-foreground font-medium rounded-md text-sm transition-colors"
+          class="inline-flex items-center justify-center px-5 py-2.5 bg-accent hover:bg-accent/90 text-accent-foreground font-semibold rounded-full text-sm transition-all duration-300 hover:shadow-lg hover:shadow-accent/25 hover:-translate-y-0.5"
         >
           Kontakt
         </a>
@@ -182,6 +183,7 @@ const navLinks = [
         </a>
       </div>
     </div>
+    </div>
   </div>
 </nav>
 
@@ -252,13 +254,15 @@ const navLinks = [
     });
   });
 
-  // Scroll-dependent nav background / shadow
+  // Scroll-dependent nav background / shadow — floating glass effect
   window.addEventListener('scroll', () => {
-    const nav = document.getElementById('main-nav');
+    const navGlass = document.getElementById('nav-glass');
     if (window.scrollY > 20) {
-      nav?.classList.add('shadow-md');
+      navGlass?.classList.add('shadow-lg', 'border-border/60', 'bg-background/95');
+      navGlass?.classList.remove('shadow-none', 'border-transparent', 'bg-background/80');
     } else {
-      nav?.classList.remove('shadow-md');
+      navGlass?.classList.remove('shadow-lg', 'border-border/60', 'bg-background/95');
+      navGlass?.classList.add('shadow-none', 'border-transparent', 'bg-background/80');
     }
   });
 </script>

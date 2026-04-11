@@ -23,13 +23,13 @@ const clients = [
 const duplicatedClients = [...clients, ...clients, ...clients];
 ---
 
-<section class="py-16 md:py-24 bg-muted overflow-hidden">
-  <div class="container mx-auto px-4 mb-12">
+<section class="py-10 sm:py-14 lg:py-20 bg-muted overflow-hidden">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 mb-6 sm:mb-10 lg:mb-12">
     <div class="text-center max-w-3xl mx-auto">
-      <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-2 sm:mb-4">
         Zaufali nam
       </h2>
-      <p class="text-lg text-muted-foreground">
+      <p class="text-sm sm:text-base lg:text-lg text-muted-foreground">
         Obsługujemy firmy i instytucje z całego Pomorza
       </p>
     </div>
@@ -37,16 +37,16 @@ const duplicatedClients = [...clients, ...clients, ...clients];
 
   <div class="relative">
     <!-- Gradient overlays for smooth fade effect -->
-    <div class="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-muted to-transparent z-10 pointer-events-none"></div>
-    <div class="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-muted to-transparent z-10 pointer-events-none"></div>
+    <div class="absolute left-0 top-0 bottom-0 w-10 sm:w-20 md:w-32 bg-gradient-to-r from-muted to-transparent z-10 pointer-events-none"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-10 sm:w-20 md:w-32 bg-gradient-to-l from-muted to-transparent z-10 pointer-events-none"></div>
 
     <!-- Scrolling container -->
     <div class="flex animate-scroll will-change-transform">
       {duplicatedClients.map((client, index) => (
         <div
-          class="flex-shrink-0 w-[160px] md:w-[200px] px-4 md:px-6"
+          class="flex-shrink-0 w-[120px] sm:w-[160px] md:w-[200px] px-3 sm:px-4 md:px-6"
         >
-          <div class="flex items-center justify-center h-16 md:h-24">
+          <div class="flex items-center justify-center h-12 sm:h-16 md:h-24">
             <img
               src={client.logo}
               alt={`Logo ${client.name}`}

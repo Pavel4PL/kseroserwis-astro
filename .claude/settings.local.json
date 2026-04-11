@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh api:*)",
+      "Bash(npm run:*)",
+      "Read(//c/Users/chyla/.claude/plugins/marketplaces/thedotmack/plugin/**)",
+      "Read(//c/Users/chyla/.claude/plugins/marketplaces/thedotmack/install/**)",
+      "Read(//c/Users/chyla/.claude/**)",
+      "Bash(npm install:*)",
+      "Bash(node scripts/worker-service.cjs start)",
+      "Bash(curl -sf http://localhost:37777/health)",
+      "Bash(curl -sf http://localhost:37777/status)",
+      "Bash(export PATH=\"$HOME/.bun/bin:$PATH\")",
+      "Bash(bun __TRACKED_VAR__/scripts/worker-service.cjs hook claude-code observation)",
+      "Bash(bun __TRACKED_VAR__/scripts/worker-service.cjs hook claude-code context)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\chyla\\.claude"
+    ]
+  }
+}
